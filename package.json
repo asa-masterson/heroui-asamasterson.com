@@ -5,10 +5,12 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc && vite-react-ssg build",
+    "build": "tsc && vite-react-ssg build && node scripts/copy-404.mjs",
     "build:spa": "tsc && vite build",
     "lint": "eslint ./src/**/*.{ts,tsx} --fix",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "cf:dev": "wrangler dev",
+    "deploy": "wrangler deploy"
   },
   "dependencies": {
     "@cloudflare/ai-search-snippet": "^0.0.39",
@@ -61,6 +63,7 @@
     "prettier": "3.3.3",
     "typescript": "5.6.3",
     "vite": "^5.2.0",
+    "wrangler": "^4.0.0",
     "vite-plugin-sitemap": "^0.8.2",
     "vite-react-ssg": "^0.9.1-beta.1",
     "vite-tsconfig-paths": "^4.3.2"

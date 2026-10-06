@@ -24,7 +24,14 @@ dist-ssr
 *.sln
 *.sw?
 
-# Lock files — yarn.lock MUST be committed.
+# Cloudflare / Wrangler local state
+.wrangler/
+.dev.vars*
+
+# Vite temp config bundles
+vite.config.ts.timestamp-*.mjs
+
+# Lock files — package-lock.json MUST be committed (Cloudflare builds use npm ci).
 pnpm-lock.yaml
-package-lock.json
+yarn.lock
 bun.lockb
