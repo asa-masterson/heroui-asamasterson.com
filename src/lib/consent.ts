@@ -31,9 +31,11 @@ const MAX_AGE_MS = 365 * 24 * 60 * 60 * 1000;
 export const OPEN_SETTINGS_EVENT = "am:open-cookie-settings";
 export const CONSENT_CHANGE_EVENT = "am:consent-change";
 
-export const GA_MEASUREMENT_ID = (
-  import.meta.env.VITE_GA_MEASUREMENT_ID as string | undefined
-)?.trim();
+// asamasterson.com GA4 property (Asa's Portfolio → asamasterson.com).
+// Not a secret; VITE_GA_MEASUREMENT_ID can override it per environment.
+export const GA_MEASUREMENT_ID =
+  (import.meta.env.VITE_GA_MEASUREMENT_ID as string | undefined)?.trim() ||
+  "G-9T66HWLFV4";
 
 let gaLoaded = false;
 
