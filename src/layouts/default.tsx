@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 
 import { Navbar } from "@/components/navbar";
 import { siteConfig } from "@/config/site";
+import { openCookieSettings } from "@/lib/consent";
 import PigSvg from "../images/nathan-pig.svg";
 
 const footerStyles = `
@@ -64,6 +65,7 @@ const footerStyles = `
     transition: color 0.15s;
   }
   .ft-col-link:hover { color: #ff54ff; }
+  .ft-col-btn { background: none; border: 0; padding: 0; cursor: pointer; text-align: left; }
 
   .ft-right {
     display: flex;
@@ -244,6 +246,11 @@ export default function DefaultLayout({
                 <ul className="ft-col-list">
                   <li><a className="ft-col-link" href="/privacy/">Privacy Policy</a></li>
                   <li><a className="ft-col-link" href="/terms/">Terms of Use</a></li>
+                  <li>
+                    <button className="ft-col-link ft-col-btn" type="button" onClick={openCookieSettings}>
+                      Cookie settings
+                    </button>
+                  </li>
                 </ul>
               </div>
             </div>

@@ -65,7 +65,7 @@ export default function PrivacyPage() {
       <div className="legal-wrap">
         <p className="legal-eyebrow">Legal</p>
         <h1 className="legal-title">Privacy Policy</h1>
-        <p className="legal-updated">Last updated: June 2025</p>
+        <p className="legal-updated">Last updated: December 2026</p>
 
         <div className="legal-section">
           <h2>Overview</h2>
@@ -76,29 +76,53 @@ export default function PrivacyPage() {
           </p>
         </div>
 
-        <div className="legal-section">
-          <h2>Analytics</h2>
+        <div className="legal-section" id="cookies">
+          <h2>Analytics &amp; Cookies</h2>
           <p>
-            This site uses two self-hosted analytics tools, both running on my
-            own infrastructure — no data is sent to third-party analytics clouds.
+            With your consent, this site uses <strong>Google Analytics 4</strong>{" "}
+            to understand how it is used — which pages and games are visited,
+            which links are clicked, how far pages are scrolled, and leaderboard
+            submissions (game, score and rank). Google Analytics sets first-party
+            cookies (<code>_ga</code> and <code>_ga_*</code>, lasting up to 2
+            years) to tell visits apart.
           </p>
           <ul>
             <li>
-              <strong>Swetrix</strong> — an open-source, privacy-focused analytics
-              platform self-hosted on my own server. It tracks page views and
-              custom interaction events (e.g. which links are clicked). Swetrix
-              does not fingerprint users, does not use cookies, and does not share
-              data with anyone. All data stays on my infrastructure.
+              <strong>Nothing is loaded until you choose.</strong> The Google
+              Analytics script is not loaded and no cookies are set unless you
+              click &ldquo;Accept&rdquo; on the cookie banner. Rejecting or
+              ignoring the banner means no analytics at all.
             </li>
             <li>
-              <strong>Page-view counter</strong> — a lightweight self-hosted
-              counter that tallies total site visits. No personal data or IP
-              addresses are stored.
+              <strong>Change your mind any time</strong> using &ldquo;Cookie
+              settings&rdquo; in the footer. Withdrawing consent stops Google
+              Analytics immediately and deletes its cookies. I ask again after 12
+              months.
+            </li>
+            <li>
+              <strong>No advertising.</strong> Google signals, ad personalisation
+              and data sharing for advertising are switched off. Google Analytics
+              does not log or store IP addresses.
+            </li>
+            <li>
+              Your choice is remembered in your browser&apos;s local storage (not
+              a cookie); this is strictly necessary to respect your decision.
             </li>
           </ul>
           <p>
-            No Google Analytics, Meta Pixel, or similar third-party tracking is
-            used on this site.
+            Lawful basis: your consent (UK GDPR / EU GDPR Art. 6(1)(a)). Google
+            Ireland Ltd acts as my data processor; data may be transferred to the
+            US under the EU–US Data Privacy Framework and its UK extension.
+            Analytics data is kept for 14 months. See{" "}
+            <a href="https://policies.google.com/technologies/partner-sites" rel="noopener noreferrer" target="_blank">
+              how Google uses data from sites that use its services
+            </a>
+            .
+          </p>
+          <p>
+            <strong>Page-view counter</strong> — separately, a lightweight
+            self-hosted counter tallies total site visits. It sets no cookies and
+            stores no personal data or IP addresses.
           </p>
         </div>
 
@@ -139,11 +163,6 @@ export default function PrivacyPage() {
         </div>
 
         <div className="legal-section">
-          <h2>Cookies</h2>
-          <p>This site does not use cookies for tracking or advertising.</p>
-        </div>
-
-        <div className="legal-section">
           <h2>CAPTCHA (Cloudflare Turnstile)</h2>
           <p>
             When submitting a score to a game leaderboard, a{" "}
@@ -168,6 +187,40 @@ export default function PrivacyPage() {
             Some games feature optional global leaderboards. If you submit a score
             you provide a display name of your choice. No account is required, and
             no personal information beyond the name you enter is stored.
+          </p>
+        </div>
+
+        <div className="legal-section" id="other-sites">
+          <h2>My Other Sites</h2>
+          <p id="pigsare-pink">
+            <strong>pigsare.pink</strong> uses Google Analytics 4 in exactly the
+            same way as described above: only after you click &ldquo;Accept&rdquo;
+            on its cookie banner, with advertising features off, and you can
+            change your choice from &ldquo;Cookie settings&rdquo; in its footer.
+          </p>
+          <p id="error-pages">
+            <strong>Error pages on a.bigfluffy.monster</strong> (shown when one
+            of my self-hosted services is unavailable) record each visit on the
+            server side to Google Analytics so I can spot outages. No cookies or
+            browser storage are used. What is recorded: which server and service
+            sent you there, the page address, your browser&apos;s user-agent and
+            country, and a pseudonymous ID made by hashing your IP address and
+            browser with a key that changes every day (the IP itself is never
+            sent or stored). Lawful basis: legitimate interests in keeping my
+            services running.
+          </p>
+        </div>
+
+        <div className="legal-section">
+          <h2>Your Rights</h2>
+          <p>
+            Under UK and EU data protection law you can ask to access, correct or
+            delete personal data about you, object to processing, or withdraw
+            consent at any time. You can also complain to the{" "}
+            <a href="https://ico.org.uk/make-a-complaint/" rel="noopener noreferrer" target="_blank">
+              Information Commissioner&apos;s Office
+            </a>{" "}
+            or your local data protection authority.
           </p>
         </div>
 

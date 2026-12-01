@@ -16,6 +16,7 @@ import NotFoundPage from "@/pages/not-found";
 import PrivacyPage from "@/pages/privacy";
 import TermsPage from "@/pages/terms";
 import { Provider } from "@/provider";
+import CookieConsent from "@/components/CookieConsent";
 
 function ScrollToTop() {
   const { pathname, hash } = useLocation();
@@ -45,6 +46,7 @@ function AppShell() {
     <Provider>
       <ScrollToTop />
       <Outlet />
+      <CookieConsent />
     </Provider>
   );
 }

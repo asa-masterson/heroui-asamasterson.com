@@ -1,7 +1,7 @@
 import { ViteReactSSG } from "vite-react-ssg";
-import * as Swetrix from "swetrix";
 
 import { routes } from "./App.tsx";
+import { initConsent } from "@/lib/consent";
 import "@/styles/globals.css";
 
 export const createRoot = ViteReactSSG(
@@ -20,12 +20,10 @@ export const createRoot = ViteReactSSG(
     }
 
     try {
-      Swetrix.init("sjFU3ryURYdB", {
-        apiURL: "https://swetrix.bigfluffy.monster/backend/v1/log",
-      });
-      Swetrix.trackViews();
+      // Loads GA4 only if the visitor previously clicked "Accept".
+      initConsent();
     } catch (err) {
-      console.warn("[swetrix] Failed to initialize analytics:", err);
+      console.warn("[consent] Failed to initialise analytics:", err);
     }
   },
 );

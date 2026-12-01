@@ -1,13 +1,19 @@
 import { useEffect } from "react";
-import * as Swetrix from "swetrix";
+
+import { gaEvent } from "@/lib/consent";
 
 type EventMeta = {
   [key: string]: string | number | boolean | null | undefined;
 };
 
+/**
+ * Event names and params are unchanged from the Swetrix setup, so reports in
+ * GA4 line up with the old Swetrix custom events. Register `location`,
+ * `score`, `rank` as event-scoped custom dimensions in GA4 to report on them.
+ */
 export function trackCustomEvent(ev: string, meta?: EventMeta) {
   try {
-    void Swetrix.track({ ev, meta });
+    gaEvent(ev, meta);
   } catch (err) {
     console.warn("[analytics] Failed to track event:", err);
   }
@@ -28,11 +34,7 @@ export function useTrackPageReadBottom(page: string) {
 
       if (scrollTop + viewportHeight >= pageHeight - 24) {
         tracked = true;
-        try {
-          void Swetrix.track({ ev: `${page}_funnel_bottom` });
-        } catch (err) {
-          console.warn("[analytics] Failed to track funnel event:", err);
-        }
+        trackCustomEvent(`${page}_funnel_bottom`);
         window.removeEventListener("scroll", onScroll);
       }
     };
