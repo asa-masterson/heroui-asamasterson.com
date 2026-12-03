@@ -4,7 +4,6 @@ import { button as buttonStyles } from "@heroui/theme";
 
 import PinkLogoUrl from "../images/nathan-pig.svg";
 import PinkScreenshotUrl from "../images/pink-screenshot.png";
-import ToruLogoUrl from "../images/toru_digital_logo.jpg";
 
 import { GithubIcon } from "@/components/icons";
 import { trackCustomEvent, useTrackPageReadBottom } from "@/lib/analytics";
@@ -338,6 +337,26 @@ const pageStyles = `
   .proj-card:hover {
     border-color: var(--brand);
     transform: translateY(-3px);
+  }
+  .proj-card-featured { border-color: rgba(255,84,255,0.45); }
+  .proj-card-diss {
+    position: relative;
+    height: 140px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    background:
+      radial-gradient(120% 140% at 100% 0%, rgba(255,84,255,0.22) 0%, rgba(255,84,255,0) 60%),
+      var(--tag-bg);
+    border-bottom: 1px solid var(--card-border);
+  }
+  .proj-card-diss-grade {
+    position: absolute; top: 0.6rem; right: 0.6rem;
+    font-family: 'DM Mono', monospace; font-size: 0.55rem; letter-spacing: 0.12em; text-transform: uppercase;
+    background: var(--brand); color: #111; padding: 0.2rem 0.5rem; border-radius: 4px;
+  }
+  .proj-card-diss-num { font-family: 'DM Serif Display', serif; font-size: 2.4rem; line-height: 1; color: var(--brand); }
+  .proj-card-diss-label {
+    font-family: 'DM Mono', monospace; font-size: 0.6rem; letter-spacing: 0.08em; text-transform: uppercase;
+    color: var(--muted); margin-top: 0.45rem;
   }
   .proj-card-img { width: 100%; height: 140px; object-fit: cover; display: block; }
   .proj-card-counter {
@@ -818,32 +837,31 @@ export default function IndexPage() {
           </a>
 
           <a
-            className="proj-card"
-            href="https://github.com/asa-masterson/toru-backend"
-            rel="noopener noreferrer"
-            target="_blank"
+            className="proj-card proj-card-featured"
+            href="/projects/#dissertation"
             onClick={() =>
-              trackCustomEvent("github_link_click", {
-                location: "project_card_toru_backend",
+              trackCustomEvent("dissertation_card_click", {
+                location: "home_projects_section",
               })
             }
           >
-            <img
-              alt="Toru Challenge"
-              className="proj-card-img"
-              src={ToruLogoUrl}
-            />
+            <div className="proj-card-diss">
+              <span className="proj-card-diss-grade">83% · First</span>
+              <span className="proj-card-diss-num">99.6%</span>
+              <span className="proj-card-diss-label">less RAM than Prometheus exporters</span>
+            </div>
             <div className="proj-card-body">
-              <p className="proj-card-title">Toru Challenge</p>
+              <p className="proj-card-title">Dissertation: Rust Lite Observer</p>
               <p className="proj-card-desc">
-                Hackathon FastAPI backend for reviews &amp; e-commerce queries,
-                containerised with Docker + MySQL.
+                Final-year dissertation — a lightweight, adaptive Rust
+                observability agent benchmarked against a production Prometheus
+                stack.
               </p>
             </div>
             <div className="proj-card-footer">
-              <span className="proj-card-tag">FastAPI</span>
-              <span className="proj-card-tag">Docker</span>
-              <span className="proj-card-tag">MySQL</span>
+              <span className="proj-card-tag">Rust</span>
+              <span className="proj-card-tag">Prometheus</span>
+              <span className="proj-card-tag">Dissertation</span>
             </div>
           </a>
         </div>

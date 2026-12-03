@@ -493,11 +493,25 @@ const DISSERTATION_REPO = "https://github.com/asa-masterson/rust-lite-observer";
 
 function FeaturedDissertation() {
   return (
-    <div className="feat-wrap" id="dissertation" style={{ scrollMarginTop: "80px" }}>
+    <>
+      <div className="section-divider" />
+      <div id="dissertation" style={{ scrollMarginTop: "80px" }} />
+      <div className="section-wrap">
+        <div className="section-header">
+          <p className="section-eyebrow">01 · Dissertation</p>
+          <h2 className="section-title">
+            <span className="section-title-outline">Final-Year </span>
+            <span className="section-title-solid">Dissertation.</span>
+          </h2>
+          <p className="section-sub">
+            My BSc Business Computing dissertation and the open-source agent
+            built for it.
+          </p>
+        </div>
       <article className="feat-card">
         <div className="feat-badges">
           <span className="feat-eyebrow">
-            ★ Featured · Final-year dissertation · University of Northampton
+            ★ Featured · University of Northampton
           </span>
           <span className="feat-grade">Graded 83% · First</span>
         </div>
@@ -567,7 +581,8 @@ function FeaturedDissertation() {
           </a>
         </div>
       </article>
-    </div>
+      </div>
+    </>
   );
 }
 
@@ -598,7 +613,7 @@ export default function ProjectsPage() {
 
       <Section
         id="web"
-        eyebrow="01 · Web"
+        eyebrow="02 · Web"
         projects={webProjects}
         sub="Full-stack web apps, APIs, and sites."
         titleOutline="Web"
@@ -607,7 +622,7 @@ export default function ProjectsPage() {
 
       <Section
         id="games"
-        eyebrow="02 · Games"
+        eyebrow="03 · Games"
         projects={browserGames}
         sub="Browser games — playable on mobile & desktop."
         titleOutline="Mobile &"
