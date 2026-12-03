@@ -198,6 +198,14 @@ export default function PrivacyPage() {
             on its cookie banner, with advertising features off, and you can
             change your choice from &ldquo;Cookie settings&rdquo; in its footer.
           </p>
+          <p id="status-pages">
+            <strong>Status pages</strong> (status.asamasterson.com and
+            status.pigsare.pink, hosted by Better Stack) use Google Analytics 4
+            in the same consent-based way: only after you click
+            &ldquo;Accept&rdquo; on their cookie banner, with advertising
+            features off. Use &ldquo;Cookie settings&rdquo; at the bottom of
+            the page to change your choice.
+          </p>
           <p id="error-pages">
             <strong>Error pages on a.bigfluffy.monster</strong> (shown when one
             of my self-hosted services is unavailable) record each visit on the
