@@ -246,6 +246,7 @@ export default function DefaultLayout({
                 <ul className="ft-col-list">
                   <li><a className="ft-col-link" href="/privacy/">Privacy Policy</a></li>
                   <li><a className="ft-col-link" href="/terms/">Terms of Use</a></li>
+                  <li><a className="ft-col-link" href="https://status.asamasterson.com/">Status page</a></li>
                   <li>
                     <button className="ft-col-link ft-col-btn" type="button" onClick={openCookieSettings}>
                       Cookie settings
@@ -260,11 +261,14 @@ export default function DefaultLayout({
         {/* ── Right: status, tagline, socials, meta ── */}
         <div className="ft-right">
           <div className="ft-status-wrap">
-            <button
+            <a
               aria-label="View site status"
               className="ft-status-btn"
-              type="button"
-              onClick={openStatus}
+              href="https://status.asamasterson.com/"
+              onClick={(e) => {
+                e.preventDefault();
+                openStatus();
+              }}
             >
               <iframe
                 key={`${badgeKey}-${isDark}`}
@@ -274,7 +278,7 @@ export default function DefaultLayout({
                 title="Site status"
                 width="250"
               />
-            </button>
+            </a>
           </div>
 
           <p className="ft-tagline">

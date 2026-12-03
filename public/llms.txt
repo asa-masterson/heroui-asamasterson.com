@@ -46,6 +46,7 @@ All games run in the browser on desktop and mobile.
 
 ## Optional
 
+- [Status page](https://status.asamasterson.com/): Live uptime of Asa's sites and self-hosted services
 - [Privacy policy](https://asamasterson.com/privacy/): How analytics and cookies are used on Asa's sites
 - [Terms of use](https://asamasterson.com/terms/)
 - [Sitemap](https://asamasterson.com/sitemap.xml)
