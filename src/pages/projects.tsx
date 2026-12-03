@@ -199,6 +199,58 @@ const pageStyles = `
   .sq-card-wip .sq-card-icon { opacity: 0.55; }
   .sq-card-wip .sq-card-name { opacity: 0.65; }
   .sq-card-wip .sq-card-desc { opacity: 0.55; }
+
+  /* ════════════════════════════════════════════════
+     FEATURED — DISSERTATION
+  ════════════════════════════════════════════════ */
+  .feat-wrap { max-width: 900px; margin: 2.5rem auto 0; padding: 0 2rem; }
+  @media (max-width: 640px) { .feat-wrap { padding: 0 1.25rem; } }
+  .feat-card {
+    position: relative;
+    border-radius: 20px;
+    padding: 2rem 2rem 1.75rem;
+    background:
+      radial-gradient(120% 140% at 100% 0%, rgba(255,84,255,0.16) 0%, rgba(255,84,255,0) 55%),
+      var(--card-bg);
+    border: 1px solid rgba(255,84,255,0.45);
+    box-shadow: 0 0 0 1px rgba(255,84,255,0.08), 0 24px 60px -28px rgba(255,84,255,0.45);
+    overflow: hidden;
+  }
+  @media (max-width: 640px) { .feat-card { padding: 1.5rem 1.25rem 1.35rem; } }
+  .feat-card::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+    background: linear-gradient(90deg, var(--brand), rgba(255,84,255,0.15));
+  }
+  .feat-eyebrow {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    font-family: 'DM Mono', monospace; font-size: 0.62rem; letter-spacing: 0.16em;
+    text-transform: uppercase; color: var(--brand);
+    background: rgba(255,84,255,0.1); border: 1px solid rgba(255,84,255,0.3);
+    padding: 0.3rem 0.6rem; border-radius: 999px; margin-bottom: 1rem;
+  }
+  @media (max-width: 560px) { .feat-eyebrow { border-radius: 10px; line-height: 1.6; letter-spacing: 0.12em; } }
+  .feat-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(1.5rem, 3.6vw, 2.3rem); line-height: 1.12; margin: 0 0 0.85rem;
+  }
+  .feat-title em { color: var(--brand); font-style: normal; }
+  .feat-desc { font-size: 0.92rem; line-height: 1.7; color: var(--muted); max-width: 680px; margin: 0 0 1.4rem; }
+  .feat-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.75rem; margin-bottom: 1.5rem; }
+  @media (max-width: 560px) { .feat-stats { grid-template-columns: 1fr; } }
+  .feat-stat { border: 1px solid var(--card-border); border-radius: 12px; padding: 0.85rem 1rem; background: var(--tag-bg); }
+  .feat-stat-num { font-family: 'DM Serif Display', serif; font-size: 1.7rem; line-height: 1; color: var(--brand); }
+  .feat-stat-label { font-family: 'DM Mono', monospace; font-size: 0.6rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin-top: 0.45rem; line-height: 1.45; }
+  .feat-tags { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-bottom: 1.4rem; }
+  .feat-actions { display: flex; flex-wrap: wrap; gap: 0.65rem; }
+  .feat-btn {
+    font-family: 'DM Mono', monospace; font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase;
+    padding: 0.75rem 1.1rem; border-radius: 10px; text-decoration: none; transition: transform 0.15s, filter 0.15s;
+    border: 1px solid var(--brand);
+  }
+  .feat-btn:hover { transform: translateY(-2px); filter: brightness(1.08); }
+  .feat-btn-primary { background: var(--brand); color: #111; }
+  .feat-btn-ghost { background: transparent; color: var(--foreground); border-color: var(--card-border); }
+  .feat-btn-ghost:hover { border-color: var(--brand); color: var(--brand); }
 `;
 
 // ─── project data ─────────────────────────────────────────────────────────────
@@ -428,6 +480,88 @@ function Section({
   );
 }
 
+// ─── featured: dissertation ──────────────────────────────────────────────────
+
+const DISSERTATION_PDF = "/dissertation/rust-lite-observer-dissertation.pdf";
+const DISSERTATION_REPO = "https://github.com/asa-masterson/rust-lite-observer";
+
+function FeaturedDissertation() {
+  return (
+    <div className="feat-wrap" id="dissertation" style={{ scrollMarginTop: "80px" }}>
+      <article className="feat-card">
+        <span className="feat-eyebrow">
+          ★ Featured · Final-year dissertation · University of Northampton
+        </span>
+        <h2 className="feat-title">
+          Rust Lite Observer — <em>a lightweight, adaptive</em> alternative to
+          Prometheus exporter stacks
+        </h2>
+        <p className="feat-desc">
+          A single statically-linked Rust binary that replaces node_exporter
+          and cAdvisor, exposes a Prometheus-compatible <code>/metrics</code>{" "}
+          endpoint, and adapts its collection interval to system pressure.
+          Benchmarked on a live 2&nbsp;vCPU / 4&nbsp;GB ARM64 VPS against a
+          production Prometheus stack, and released as open source under
+          Apache&nbsp;2.0.
+        </p>
+        <div className="feat-stats">
+          <div className="feat-stat">
+            <div className="feat-stat-num">99.6%</div>
+            <div className="feat-stat-label">
+              Less RAM than the exporter stack (target was 30%)
+            </div>
+          </div>
+          <div className="feat-stat">
+            <div className="feat-stat-num">4.3 MiB</div>
+            <div className="feat-stat-label">
+              Average RAM vs 1,058 MiB for Prometheus + exporters
+            </div>
+          </div>
+          <div className="feat-stat">
+            <div className="feat-stat-num">6 / 6</div>
+            <div className="feat-stat-label">
+              Project objectives met, Grafana-compatible as-is
+            </div>
+          </div>
+        </div>
+        <div className="feat-tags">
+          {["Rust", "Prometheus", "Observability", "Docker", "ARM64", "Green computing"].map(
+            (t) => (
+              <span key={t} className="sq-card-tag">
+                {t}
+              </span>
+            ),
+          )}
+        </div>
+        <div className="feat-actions">
+          <a
+            className="feat-btn feat-btn-primary"
+            href={DISSERTATION_PDF}
+            rel="noopener"
+            target="_blank"
+            onClick={() =>
+              trackCustomEvent("dissertation_pdf_click", { location: "projects_page" })
+            }
+          >
+            Read the dissertation (PDF)
+          </a>
+          <a
+            className="feat-btn feat-btn-ghost"
+            href={DISSERTATION_REPO}
+            rel="noopener noreferrer"
+            target="_blank"
+            onClick={() =>
+              trackCustomEvent("dissertation_github_click", { location: "projects_page" })
+            }
+          >
+            Source on GitHub
+          </a>
+        </div>
+      </article>
+    </div>
+  );
+}
+
 // ─── page ─────────────────────────────────────────────────────────────────────
 
 export default function ProjectsPage() {
@@ -450,6 +584,8 @@ export default function ProjectsPage() {
           my own infrastructure.
         </p>
       </div>
+
+      <FeaturedDissertation />
 
       <Section
         id="web"
