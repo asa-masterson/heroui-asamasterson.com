@@ -82,6 +82,10 @@ const pageStyles = `
 
   /* Photo */
   .about-hero-img-wrap { position: relative; }
+  /* Desktop: photo follows the text, then stops at the end of the About section */
+  @media (min-width: 721px) {
+    .about-hero-img-wrap { position: sticky; top: 88px; }
+  }
   .about-hero-img {
     width: 100%;
     aspect-ratio: 3/4;
