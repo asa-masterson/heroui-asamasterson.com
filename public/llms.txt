@@ -16,7 +16,7 @@ Contact: contact@asamasterson.com
 
 ## Featured: dissertation
 
-- [Rust Lite Observer dissertation (PDF)](https://asamasterson.com/dissertation/rust-lite-observer-dissertation.pdf): "Evaluating a Rust-Based Adaptive Observability Agent as a Lightweight Alternative to Prometheus Exporter Stacks" - final-year BSc Business Computing dissertation, University of Northampton. A single Rust binary that replaces node_exporter and cAdvisor, exposes a Prometheus-compatible /metrics endpoint and adapts its collection interval to system load. On a 2 vCPU / 4 GB ARM64 VPS it averaged 4.33 MiB RAM vs 1,058 MiB for the Prometheus exporter stack (99.6% less).
+- [Rust Lite Observer dissertation (PDF)](https://asamasterson.com/dissertation/rust-lite-observer-dissertation.pdf): "Evaluating a Rust-Based Adaptive Observability Agent as a Lightweight Alternative to Prometheus Exporter Stacks" - final-year BSc Business Computing dissertation, University of Northampton, graded 83% (First). A single Rust binary that replaces node_exporter and cAdvisor, exposes a Prometheus-compatible /metrics endpoint and adapts its collection interval to system load. On a 2 vCPU / 4 GB ARM64 VPS it averaged 4.33 MiB RAM vs 1,058 MiB for the Prometheus exporter stack (99.6% less).
 - [rust-lite-observer source](https://github.com/asa-masterson/rust-lite-observer): Open-source code (Apache 2.0)
 
 ## Web projects

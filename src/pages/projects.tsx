@@ -229,6 +229,12 @@ const pageStyles = `
     padding: 0.3rem 0.6rem; border-radius: 999px; margin-bottom: 1rem;
   }
   @media (max-width: 560px) { .feat-eyebrow { border-radius: 10px; line-height: 1.6; letter-spacing: 0.12em; } }
+  .feat-badges { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin-bottom: 1rem; }
+  .feat-badges .feat-eyebrow { margin-bottom: 0; }
+  .feat-grade {
+    font-family: 'DM Mono', monospace; font-size: 0.66rem; letter-spacing: 0.12em; text-transform: uppercase;
+    color: #111; background: var(--brand); padding: 0.32rem 0.7rem; border-radius: 999px; font-weight: 500;
+  }
   .feat-title {
     font-family: 'DM Serif Display', serif;
     font-size: clamp(1.5rem, 3.6vw, 2.3rem); line-height: 1.12; margin: 0 0 0.85rem;
@@ -489,9 +495,12 @@ function FeaturedDissertation() {
   return (
     <div className="feat-wrap" id="dissertation" style={{ scrollMarginTop: "80px" }}>
       <article className="feat-card">
-        <span className="feat-eyebrow">
-          ★ Featured · Final-year dissertation · University of Northampton
-        </span>
+        <div className="feat-badges">
+          <span className="feat-eyebrow">
+            ★ Featured · Final-year dissertation · University of Northampton
+          </span>
+          <span className="feat-grade">Graded 83% · First</span>
+        </div>
         <h2 className="feat-title">
           Rust Lite Observer — <em>a lightweight, adaptive</em> alternative to
           Prometheus exporter stacks
