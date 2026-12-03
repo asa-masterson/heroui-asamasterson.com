@@ -1,3 +1,4 @@
+import { useEffect, useState } from "react";
 import SEOHead from "@/seo/SEOHead";
 import { pageMeta } from "@/seo/meta";
 import { useTrackPageReadBottom, trackCustomEvent } from "@/lib/analytics";
@@ -257,6 +258,40 @@ const pageStyles = `
   .feat-btn-primary { background: var(--brand); color: #111; }
   .feat-btn-ghost { background: transparent; color: var(--foreground); border-color: var(--card-border); }
   .feat-btn-ghost:hover { border-color: var(--brand); color: var(--brand); }
+
+  /* ════════════════════════════════════════════════
+     SECTION RAIL — desktop-only side navigation
+  ════════════════════════════════════════════════ */
+  .sec-rail { display: none; }
+  @media (min-width: 1240px) {
+    .sec-rail {
+      display: flex; flex-direction: column; gap: 0.15rem;
+      position: fixed; left: max(1.25rem, calc((100vw - 900px) / 2 - 175px)); top: 50%;
+      transform: translateY(-50%); z-index: 20;
+      padding: 0.5rem 0;
+      opacity: 0; pointer-events: none; transition: opacity 0.3s;
+    }
+    .sec-rail.is-visible { opacity: 1; pointer-events: auto; }
+  }
+  .sec-rail-link {
+    display: flex; align-items: center; gap: 0.6rem;
+    font-family: 'DM Mono', monospace; font-size: 0.62rem; letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--muted); text-decoration: none; padding: 0.45rem 0.5rem; border-radius: 6px;
+    opacity: 0.45; transition: opacity 0.2s, color 0.2s;
+  }
+  .sec-rail-link::before {
+    content: ''; width: 14px; height: 1px; background: currentColor; transition: width 0.2s;
+  }
+  .sec-rail-link:hover { opacity: 0.85; }
+  .sec-rail-link.is-active { opacity: 1; color: var(--brand); }
+  .sec-rail-link.is-active::before { width: 28px; }
+  .sec-rail-link:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; opacity: 1; }
+  .sec-rail-more {
+    font-family: 'DM Mono', monospace; font-size: 0.55rem; letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--muted); opacity: 0.4; padding: 0.6rem 0.5rem 0; animation: sec-rail-bob 1.8s ease-in-out infinite;
+  }
+  @keyframes sec-rail-bob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(3px); } }
+  @media (prefers-reduced-motion: reduce) { .sec-rail-more { animation: none; } }
 `;
 
 // ─── project data ─────────────────────────────────────────────────────────────
@@ -560,7 +595,7 @@ function FeaturedDissertation() {
           <a
             className="feat-btn feat-btn-primary"
             href={DISSERTATION_PDF}
-            rel="noopener"
+            rel="noopener noreferrer"
             target="_blank"
             onClick={() =>
               trackCustomEvent("dissertation_pdf_click", { location: "projects_page" })
@@ -586,6 +621,70 @@ function FeaturedDissertation() {
   );
 }
 
+// ─── side rail ───────────────────────────────────────────────────────────────
+
+const RAIL_SECTIONS = [
+  { id: "dissertation", label: "01 · Dissertation" },
+  { id: "web", label: "02 · Web" },
+  { id: "games", label: "03 · Games" },
+];
+
+function SectionRail() {
+  const [active, setActive] = useState(RAIL_SECTIONS[0].id);
+  const [visible, setVisible] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => {
+      const marker = window.innerHeight * 0.35;
+      let current = RAIL_SECTIONS[0].id;
+
+      for (const { id } of RAIL_SECTIONS) {
+        const el = document.getElementById(id);
+
+        if (el && el.getBoundingClientRect().top <= marker) current = id;
+      }
+      setActive(current);
+      setVisible(window.scrollY > 120);
+    };
+
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
+  }, []);
+
+  const last = RAIL_SECTIONS[RAIL_SECTIONS.length - 1].id;
+
+  return (
+    <nav aria-label="Sections on this page" className={`sec-rail${visible ? " is-visible" : ""}`}>
+      {RAIL_SECTIONS.map(({ id, label }) => (
+        <a
+          key={id}
+          aria-current={active === id ? "true" : undefined}
+          className={`sec-rail-link${active === id ? " is-active" : ""}`}
+          href={`#${id}`}
+          onClick={(e) => {
+            const el = document.getElementById(id);
+
+            if (!el) return;
+            e.preventDefault();
+            el.scrollIntoView({ behavior: "smooth", block: "start" });
+            history.replaceState(null, "", `#${id}`);
+            trackCustomEvent("projects_rail_click", { location: id });
+          }}
+        >
+          {label}
+        </a>
+      ))}
+      {active !== last && <span className="sec-rail-more">More below ↓</span>}
+    </nav>
+  );
+}
+
 // ─── page ─────────────────────────────────────────────────────────────────────
 
 export default function ProjectsPage() {
@@ -595,6 +694,7 @@ export default function ProjectsPage() {
     <DefaultLayout>
       <SEOHead meta={pageMeta.projects} />
       <style>{pageStyles}</style>
+      <SectionRail />
 
       <div className="proj-hub-hero">
         <p className="proj-hub-eyebrow">Projects & Games</p>
