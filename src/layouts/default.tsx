@@ -164,7 +164,25 @@ const footerStyles = `
     transition: color 0.15s, background 0.15s;
   }
   .ft-modal-close:hover { color: #fff; background: rgba(255,84,255,0.15); }
-  .ft-modal iframe { flex: 1; width: 100%; border: 0; }
+  .ft-modal-frame {
+    position: relative;
+    flex: 1;
+    overflow: hidden;
+    background: #0f121a;
+  }
+  /* The status page reserves scrollbar space on BOTH sides
+     (scrollbar-gutter: stable both-edges). Shift the iframe left by one
+     scrollbar width and crop it, so the empty left gutter is hidden and
+     the scrollbar sits flush against the modal's right edge. */
+  .ft-modal-frame iframe {
+    position: absolute;
+    top: 0;
+    left: calc(-1 * var(--sbw, 0px));
+    width: calc(100% + var(--sbw, 0px));
+    height: 100%;
+    border: 0;
+    display: block;
+  }
 `;
 
 export default function DefaultLayout({
@@ -177,7 +195,20 @@ export default function DefaultLayout({
   const [badgeKey, setBadgeKey] = useState(0);
   const [isDark, setIsDark] = useState(false);
 
-  const openStatus = () => setStatusOpen(true);
+  const [scrollbarWidth, setScrollbarWidth] = useState(0);
+
+  const openStatus = () => {
+    // Measure this browser's scrollbar width (0 for overlay scrollbars,
+    // e.g. macOS/mobile) so the gutter crop matches exactly.
+    const probe = document.createElement("div");
+
+    probe.style.cssText =
+      "position:absolute;top:-9999px;width:100px;height:100px;overflow:scroll";
+    document.body.appendChild(probe);
+    setScrollbarWidth(probe.offsetWidth - probe.clientWidth);
+    probe.remove();
+    setStatusOpen(true);
+  };
   const closeStatus = () => {
     setStatusOpen(false);
     setBadgeKey((k) => k + 1);
@@ -360,11 +391,13 @@ export default function DefaultLayout({
               <span className="ft-modal-title">Site Status</span>
               <button aria-label="Close" className="ft-modal-close" type="button" onClick={closeStatus}>✕</button>
             </div>
-            <iframe
-              src="https://status.asamasterson.com"
-              style={{ colorScheme: "normal", border: 0 }}
-              title="Site status page"
-            />
+            <div className="ft-modal-frame" style={{ ["--sbw" as string]: `${scrollbarWidth}px` }}>
+              <iframe
+                src="https://status.asamasterson.com"
+                style={{ colorScheme: "normal" }}
+                title="Site status page"
+              />
+            </div>
           </div>
         </div>
       )}
