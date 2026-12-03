@@ -1,0 +1,46 @@
+# Asa Masterson
+
+> Personal site and portfolio of Asa Masterson, a BSc Business Computing student at the University of Northampton and developer from Oxford, UK, with a particular interest in self-hosted infrastructure, Python, and building useful things. The site hosts his projects and a set of free browser games with global leaderboards.
+
+Asa grew up in Oxford and started with Python and Linux in secondary school, building the first version of asamasterson.com on a Raspberry Pi. He completed a T-Level in Digital Production, Design and Development at City of Oxford College (Merit), including an industry placement as a Customer Support Engineer at Oxfordshire County Council (Apr 2022 – Jun 2023). He runs his own server stack on bigfluffy.monster (Coolify, MinIO S3, databases) and is a regular at the NN1 Dev Club community in Northampton.
+
+Skills listed on the site: Python, TypeScript, JavaScript, Rust, SQL, PHP; Django, React, FastAPI, Tailwind CSS, Flutter; Docker, Coolify, Linux, MinIO S3, self-hosting.
+
+Contact: contact@asamasterson.com
+
+## Pages
+
+- [Home](https://asamasterson.com/): Introduction, links and contact details
+- [About](https://asamasterson.com/about/): Background, education, skills, hackathons and events (Toru Digital Challenge, Triad Hackathon, Met Police × AWS Innovation Challenge), and working principles
+- [Projects & Games](https://asamasterson.com/projects/): Web projects and browser games
+
+## Web projects
+
+- [pigsare.pink](https://pigsare.pink/): Personality-first portfolio built with vanilla HTML, CSS and JavaScript
+- [asamasterson.com source](https://github.com/asa-masterson/heroui-asamasterson.com): This site — React, HeroUI and vite-react-ssg for static generation
+- PageViews Counter: FastAPI + Redis backend that tracks page views across projects
+- [Lotto Number Picker](https://github.com/asa-masterson/Lotto-Number-Picker): Cross-platform lottery number generator built with Flutter and C++
+- [Toru Challenge](https://github.com/asa-masterson/toru-backend): Hackathon FastAPI backend for a jewellery e-commerce site (product reviews and queries, Docker, MySQL)
+
+## Games
+
+All games run in the browser on desktop and mobile.
+
+- [Dot Chomper](https://asamasterson.com/projects/pacman/): Eat all the dots and chase ghosts with power pellets; global leaderboard
+- [2048](https://asamasterson.com/projects/2048/): Slide tiles to reach 2048; global leaderboard
+- [Block Dash](https://asamasterson.com/projects/block-dash/): Steer a glowing block through endless neon pillars; global leaderboard
+- [Paddle Battle](https://asamasterson.com/projects/pong/): Pong — 1 player vs AI or 2 players locally
+- [Battleships](https://asamasterson.com/projects/battleships/): Naval strategy vs a hunt-and-target AI or pass-and-play
+- [Dots & Boxes](https://asamasterson.com/projects/dots-and-boxes/): Complete boxes to claim them, vs a greedy AI or 2 players
+
+## Elsewhere
+
+- [GitHub](https://github.com/asa-masterson): Source code for most projects
+- [LinkedIn](https://www.linkedin.com/in/asa-masterson/): Professional profile
+- [pigsare.pink](https://pigsare.pink/): A more playful snapshot of Asa
+
+## Optional
+
+- [Privacy policy](https://asamasterson.com/privacy/): How analytics and cookies are used on Asa's sites
+- [Terms of use](https://asamasterson.com/terms/)
+- [Sitemap](https://asamasterson.com/sitemap.xml)
