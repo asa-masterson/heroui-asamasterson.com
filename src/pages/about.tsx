@@ -5,7 +5,6 @@ import SEOHead from "@/seo/SEOHead";
 import { pageMeta } from "@/seo/meta";
 import { useTrackPageReadBottom } from "@/lib/analytics";
 import DefaultLayout from "@/layouts/default";
-import AboutTags from "@/components/AboutTags";
 
 // ─── Page-specific styles only.
 //     Design tokens, .section-*, .section-divider live in globals.css
@@ -110,6 +109,24 @@ const pageStyles = `
   /* ════════════════════════════════════════════════
      PULL QUOTE
   ════════════════════════════════════════════════ */
+  .about-stack-link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-top: 1.75rem;
+    padding: 0.9rem 1.1rem;
+    border-radius: 12px;
+    border: 1px solid var(--card-border);
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--foreground);
+    text-decoration: none;
+    transition: border-color 0.15s, color 0.15s;
+  }
+  .about-stack-link:hover { border-color: var(--brand); color: var(--brand); }
   .pull-quote {
     border-left: 3px solid var(--brand);
     padding: 1rem 1.5rem;
@@ -369,7 +386,10 @@ export default function AboutPage() {
               </span>
             </div>
 
-            <AboutTags />
+            <a className="about-stack-link" href="/#stack">
+              <span>See the tools I use — and where I've used them</span>
+              <span aria-hidden="true">→</span>
+            </a>
           </div>
 
           {/* Right: photo — sits below text on mobile (order: 1) */}

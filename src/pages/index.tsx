@@ -8,6 +8,7 @@ import PinkScreenshotUrl from "../images/pink-screenshot.png";
 import { GithubIcon, LineIcon } from "@/components/icons";
 import { trackCustomEvent, useTrackPageReadBottom } from "@/lib/analytics";
 import DefaultLayout from "@/layouts/default";
+import StackSection from "@/components/StackSection";
 import SEOHead from "@/seo/SEOHead";
 import { pageMeta } from "@/seo/meta";
 
@@ -435,29 +436,6 @@ const pageStyles = `
   /* ════════════════════════════════════════════════
      SKILLS
   ════════════════════════════════════════════════ */
-  .skills-cats { display: flex; flex-direction: column; gap: 1.75rem; }
-  .skills-cat-label {
-    font-family: 'DM Mono', monospace;
-    font-size: 0.68rem;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-    color: var(--brand);
-    margin-bottom: 0.75rem;
-  }
-  .skills-chip-row { display: flex; flex-wrap: wrap; gap: 0.5rem; }
-  .skills-chip {
-    font-family: 'DM Mono', monospace;
-    font-size: 0.72rem;
-    letter-spacing: 0.05em;
-    color: var(--stroke-color);
-    background: var(--card-bg);
-    border: 1px solid var(--card-border);
-    padding: 0.38rem 0.9rem;
-    border-radius: 6px;
-    transition: border-color 0.2s, color 0.2s;
-    cursor: default;
-  }
-  .skills-chip:hover { border-color: var(--brand); color: var(--brand); }
 
   /* ════════════════════════════════════════════════
      WORK EXPERIENCE
@@ -563,21 +541,6 @@ export default function IndexPage() {
   useEffect(() => {
     fetchViewCount();
   }, []);
-
-  const skillGroups = [
-    {
-      label: "Languages",
-      skills: ["Python", "HTML / CSS", "JavaScript", "PHP", "Rust", "SQL"],
-    },
-    {
-      label: "Frameworks & Libraries",
-      skills: ["Django", "React", "FastAPI", "Tailwind CSS", "Flutter"],
-    },
-    {
-      label: "Infrastructure & Tools",
-      skills: ["Docker", "Coolify", "Linux", "Git", "MinIO S3", "Neo4j"],
-    },
-  ];
 
   return (
     <DefaultLayout>
@@ -924,31 +887,21 @@ export default function IndexPage() {
         </nav>
       </div>
 
-      {/* ══════════════════════════════════════════ SKILLS */}
+      {/* ══════════════════════════════════════════ STACK */}
       <div className="section-divider" />
+      <div id="stack" style={{ scrollMarginTop: "80px" }} />
       <div className="section-wrap">
         <div className="section-header">
-          <p className="section-eyebrow">03 · Skills</p>
+          <p className="section-eyebrow">03 · Stack</p>
           <h2 className="section-title">
-            <span className="section-title-outline">My </span>
-            <span className="section-title-solid">Skills.</span>
+            <span className="section-title-outline">What I </span>
+            <span className="section-title-solid">Build With.</span>
           </h2>
-          <p className="section-sub">A quick rundown.</p>
+          <p className="section-sub">
+            The tools I use most — and where I've actually used them.
+          </p>
         </div>
-        <div className="skills-cats">
-          {skillGroups.map(({ label, skills }) => (
-            <div key={label}>
-              <p className="skills-cat-label">{label}</p>
-              <div className="skills-chip-row">
-                {skills.map((s) => (
-                  <span key={s} className="skills-chip">
-                    {s}
-                  </span>
-                ))}
-              </div>
-            </div>
-          ))}
-        </div>
+        <StackSection />
       </div>
 
       {/* ══════════════════════════════════════════ WORK */}
