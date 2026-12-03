@@ -1,4 +1,5 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
+import { useLocation } from "react-router-dom";
 
 declare global {
   namespace JSX {
@@ -38,7 +39,64 @@ const navbarStyles = `
     line-height: 1;
   }
   .nav-brand-last { color: #ff54ff; }
+  .nav-link-active {
+    color: #ff54ff !important;
+    font-weight: 500;
+    position: relative;
+  }
+  .nav-link-active::after {
+    content: '';
+    position: absolute; left: 0; right: 0; bottom: -6px;
+    height: 2px; border-radius: 2px; background: #ff54ff;
+  }
+  .nav-menu-link-active { color: #ff54ff !important; font-weight: 600; }
 `;
+
+
+const GAME_PATHS = [
+  "/projects/pong",
+  "/projects/2048",
+  "/projects/pacman",
+  "/projects/battleships",
+  "/projects/dots-and-boxes",
+  "/projects/block-dash",
+];
+
+/** Which nav item matches the current page (Projects vs Games share /projects/). */
+function useActiveNav() {
+  const { pathname } = useLocation();
+  const path = pathname.endsWith("/") ? pathname : `${pathname}/`;
+  const onProjectsHub = path === "/projects/";
+  const [gamesInView, setGamesInView] = useState(false);
+
+  useEffect(() => {
+    if (!onProjectsHub) return;
+    const onScroll = () => {
+      const games = document.getElementById("games");
+
+      setGamesInView(
+        !!games && games.getBoundingClientRect().top <= window.innerHeight * 0.35,
+      );
+    };
+
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+
+    return () => window.removeEventListener("scroll", onScroll);
+  }, [onProjectsHub]);
+
+  return (href: string) => {
+    const target = href.split("#")[0];
+
+    if (href.includes("#games")) {
+      return GAME_PATHS.some((g) => path.startsWith(g)) || (onProjectsHub && gamesInView);
+    }
+    if (target === "/projects/") return onProjectsHub && !gamesInView;
+    if (target === "/") return path === "/";
+
+    return path.startsWith(target);
+  };
+}
 
 const ThemeSwitchFallback = () => <div className="w-6 h-6" />;
 
@@ -130,6 +188,7 @@ const SearchIcon = ({ className }: { className?: string }) => (
 );
 
 export const Navbar = () => {
+  const isActive = useActiveNav();
   const searchRef = useRef<HTMLElement & { open?: () => void }>(null);
 
   useEffect(() => {
@@ -168,9 +227,11 @@ export const Navbar = () => {
             {siteConfig.navItems.map((item) => (
               <NavbarItem key={item.href}>
                 <Link
+                  aria-current={isActive(item.href) ? "page" : undefined}
                   className={clsx(
                     linkStyles({ color: "foreground" }),
-                    "data-[active=true]:text-primary data-[active=true]:font-medium text-sm",
+                    "text-sm",
+                    isActive(item.href) && "nav-link-active",
                   )}
                   color="foreground"
                   href={item.href}
@@ -289,6 +350,8 @@ export const Navbar = () => {
             {siteConfig.navMenuItems.map((item, index) => (
               <NavbarMenuItem key={`${item.label}-${index}`}>
                 <Link
+                  aria-current={isActive(item.href) ? "page" : undefined}
+                  className={clsx(isActive(item.href) && "nav-menu-link-active")}
                   color="foreground"
                   href={item.href}
                   size="lg"

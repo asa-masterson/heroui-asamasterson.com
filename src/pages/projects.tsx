@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import SEOHead from "@/seo/SEOHead";
 import { pageMeta } from "@/seo/meta";
 import { useTrackPageReadBottom, trackCustomEvent } from "@/lib/analytics";
@@ -632,6 +632,7 @@ const RAIL_SECTIONS = [
 function SectionRail() {
   const [active, setActive] = useState(RAIL_SECTIONS[0].id);
   const [visible, setVisible] = useState(false);
+  const railRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
     const onScroll = () => {
@@ -644,7 +645,18 @@ function SectionRail() {
         if (el && el.getBoundingClientRect().top <= marker) current = id;
       }
       setActive(current);
-      setVisible(window.scrollY > 120);
+
+      // Hide once the footer reaches the rail, so it never sits over/under it.
+      const footer = document.querySelector("footer");
+      const rail = railRef.current;
+      const railBottom = rail
+        ? window.innerHeight / 2 + rail.offsetHeight / 2
+        : window.innerHeight * 0.65;
+      const footerTop = footer
+        ? footer.getBoundingClientRect().top
+        : Number.POSITIVE_INFINITY;
+
+      setVisible(window.scrollY > 120 && footerTop > railBottom + 32);
     };
 
     onScroll();
@@ -660,7 +672,11 @@ function SectionRail() {
   const last = RAIL_SECTIONS[RAIL_SECTIONS.length - 1].id;
 
   return (
-    <nav aria-label="Sections on this page" className={`sec-rail${visible ? " is-visible" : ""}`}>
+    <nav
+      ref={railRef}
+      aria-label="Sections on this page"
+      className={`sec-rail${visible ? " is-visible" : ""}`}
+    >
       {RAIL_SECTIONS.map(({ id, label }) => (
         <a
           key={id}
