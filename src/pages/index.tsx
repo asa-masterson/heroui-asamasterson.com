@@ -5,7 +5,7 @@ import { button as buttonStyles } from "@heroui/theme";
 import PinkLogoUrl from "../images/nathan-pig.svg";
 import PinkScreenshotUrl from "../images/pink-screenshot.png";
 
-import { GithubIcon } from "@/components/icons";
+import { GithubIcon, LineIcon } from "@/components/icons";
 import { trackCustomEvent, useTrackPageReadBottom } from "@/lib/analytics";
 import DefaultLayout from "@/layouts/default";
 import SEOHead from "@/seo/SEOHead";
@@ -393,6 +393,18 @@ const pageStyles = `
     cursor: pointer;
     transition: background 0.2s, color 0.2s;
   }
+  .home-jump-row { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.9rem; }
+  .home-jump-chip {
+    display: inline-flex; align-items: center; gap: 0.45rem;
+    font-family: 'DM Mono', monospace; font-size: 0.68rem; letter-spacing: 0.1em; text-transform: uppercase;
+    padding: 0.5rem 0.9rem; border-radius: 999px;
+    border: 1px solid var(--card-border); background: var(--card-bg);
+    color: var(--foreground); text-decoration: none;
+    transition: border-color 0.15s, color 0.15s, transform 0.15s;
+  }
+  .home-jump-chip svg { color: var(--brand); }
+  .home-jump-chip:hover { border-color: var(--brand); color: var(--brand); transform: translateY(-2px); }
+  .home-jump-chip:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
   .proj-card-counter-btn:hover { background: var(--brand); color: white; }
   .proj-card-body { padding: 1rem; flex: 1; }
   .proj-card-title {
@@ -887,6 +899,29 @@ export default function IndexPage() {
           </div>
           <span className="about-cta-arrow">View all →</span>
         </a>
+        <nav aria-label="Jump to a projects section" className="home-jump-row">
+          {(
+            [
+              ["dissertation", "Dissertation", "graduation"],
+              ["web", "Web projects", "globe"],
+              ["games", "Play games", "gamepad"],
+            ] as const
+          ).map(([id, label, icon]) => (
+            <a
+              key={id}
+              className="home-jump-chip"
+              href={`/projects/#${id}`}
+              onClick={() =>
+                trackCustomEvent("projects_view_more_click", {
+                  location: `home_jump_${id}`,
+                })
+              }
+            >
+              <LineIcon name={icon} size={14} />
+              {label}
+            </a>
+          ))}
+        </nav>
       </div>
 
       {/* ══════════════════════════════════════════ SKILLS */}

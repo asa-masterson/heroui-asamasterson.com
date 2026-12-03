@@ -3,6 +3,7 @@ import SEOHead from "@/seo/SEOHead";
 import { pageMeta } from "@/seo/meta";
 import { useTrackPageReadBottom, trackCustomEvent } from "@/lib/analytics";
 import DefaultLayout from "@/layouts/default";
+import { LineIcon, type LineIconName } from "@/components/icons";
 
 import PinkScreenshotUrl from "../images/pink-screenshot.png";
 import ToruLogoUrl from "../images/toru_digital_logo.jpg";
@@ -290,6 +291,38 @@ const pageStyles = `
     font-family: 'DM Mono', monospace; font-size: 0.55rem; letter-spacing: 0.14em; text-transform: uppercase;
     color: var(--muted); opacity: 0.4; padding: 0.6rem 0.5rem 0; animation: sec-rail-bob 1.8s ease-in-out infinite;
   }
+  .sec-rail-link svg { flex-shrink: 0; }
+
+  /* Wayfinding: icon in section eyebrows */
+  .eyebrow-ico { display: inline-flex; align-items: center; gap: 0.45rem; }
+  .eyebrow-ico svg { color: var(--brand); }
+
+  /* Quick-jump chips under the hero (all screen sizes; the rail is desktop-only) */
+  .jump-row { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1.5rem; }
+  .jump-chip {
+    display: inline-flex; align-items: center; gap: 0.45rem;
+    font-family: 'DM Mono', monospace; font-size: 0.68rem; letter-spacing: 0.1em; text-transform: uppercase;
+    padding: 0.5rem 0.9rem; border-radius: 999px;
+    border: 1px solid var(--card-border); color: var(--foreground); text-decoration: none;
+    background: var(--card-bg);
+    transition: border-color 0.15s, color 0.15s, transform 0.15s;
+  }
+  .jump-chip svg { color: var(--brand); }
+  .jump-chip:hover { border-color: var(--brand); color: var(--brand); transform: translateY(-2px); }
+  .jump-chip:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+
+  /* "Play" hint on game cards */
+  .sq-card-play {
+    position: absolute; top: 0.6rem; left: 0.6rem; z-index: 2;
+    display: inline-flex; align-items: center; gap: 0.3rem;
+    font-family: 'DM Mono', monospace; font-size: 0.58rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase;
+    padding: 0.3rem 0.55rem; border-radius: 999px;
+    background: var(--brand); color: #111;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.35);
+    transition: transform 0.2s;
+  }
+  .sq-card:hover .sq-card-play { transform: scale(1.06); }
+
   @keyframes sec-rail-bob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(3px); } }
   @media (prefers-reduced-motion: reduce) { .sec-rail-more { animation: none; } }
 `;
@@ -422,7 +455,7 @@ const statusLabel: Record<Status, string> = {
   oss: "Open source",
 };
 
-function ProjectCard({ p }: { p: Project }) {
+function ProjectCard({ p, playable }: { p: Project; playable?: boolean }) {
   const badgeClass =
     p.status === "live"
       ? "sq-card-badge sq-card-badge-live"
@@ -438,6 +471,11 @@ function ProjectCard({ p }: { p: Project }) {
         <div className="sq-card-icon">{p.icon}</div>
       )}
       <span className={badgeClass}>{statusLabel[p.status]}</span>
+      {playable && p.href && p.status !== "wip" && (
+        <span aria-hidden="true" className="sq-card-play">
+          <LineIcon name="play" size={10} /> Play
+        </span>
+      )}
       <div className="sq-card-body">
         <p className="sq-card-name">{p.name}</p>
         <p className="sq-card-desc">{p.desc}</p>
@@ -485,6 +523,8 @@ function ProjectCard({ p }: { p: Project }) {
 
 function Section({
   id,
+  icon,
+  playable,
   eyebrow,
   titleOutline,
   titleSolid,
@@ -492,6 +532,8 @@ function Section({
   projects,
 }: {
   id?: string;
+  icon?: LineIconName;
+  playable?: boolean;
   eyebrow: string;
   titleOutline: string;
   titleSolid: string;
@@ -504,7 +546,10 @@ function Section({
       {id && <div id={id} style={{ scrollMarginTop: "80px" }} />}
       <div className="section-wrap">
         <div className="section-header">
-          <p className="section-eyebrow">{eyebrow}</p>
+          <p className="section-eyebrow eyebrow-ico">
+            {icon && <LineIcon name={icon} size={14} />}
+            {eyebrow}
+          </p>
           <h2 className="section-title">
             <span className="section-title-outline">{titleOutline} </span>
             <span className="section-title-solid">{titleSolid}</span>
@@ -513,7 +558,7 @@ function Section({
         </div>
         <div className="sq-grid">
           {projects.map((p) => (
-            <ProjectCard key={p.name} p={p} />
+            <ProjectCard key={p.name} p={p} playable={playable} />
           ))}
         </div>
       </div>
@@ -533,7 +578,10 @@ function FeaturedDissertation() {
       <div id="dissertation" style={{ scrollMarginTop: "80px" }} />
       <div className="section-wrap">
         <div className="section-header">
-          <p className="section-eyebrow">01 · Dissertation</p>
+          <p className="section-eyebrow eyebrow-ico">
+            <LineIcon name="graduation" size={14} />
+            01 · Dissertation
+          </p>
           <h2 className="section-title">
             <span className="section-title-outline">Final-Year </span>
             <span className="section-title-solid">Dissertation.</span>
@@ -624,20 +672,31 @@ function FeaturedDissertation() {
 // ─── side rail ───────────────────────────────────────────────────────────────
 
 const RAIL_SECTIONS = [
-  { id: "dissertation", label: "01 · Dissertation" },
-  { id: "web", label: "02 · Web" },
-  { id: "games", label: "03 · Games" },
-];
+  { id: "dissertation", label: "01 · Dissertation", short: "Dissertation", icon: "graduation" },
+  { id: "web", label: "02 · Web", short: "Web", icon: "globe" },
+  { id: "games", label: "03 · Games", short: "Games", icon: "gamepad" },
+] as const satisfies ReadonlyArray<{ id: string; label: string; short: string; icon: LineIconName }>;
+
+function jumpTo(id: string, source: string) {
+  const el = document.getElementById(id);
+
+  if (!el) return false;
+  el.scrollIntoView({ behavior: "smooth", block: "start" });
+  history.replaceState(null, "", `#${id}`);
+  trackCustomEvent("projects_rail_click", { location: `${source}:${id}` });
+
+  return true;
+}
 
 function SectionRail() {
-  const [active, setActive] = useState(RAIL_SECTIONS[0].id);
+  const [active, setActive] = useState<string>(RAIL_SECTIONS[0].id);
   const [visible, setVisible] = useState(false);
   const railRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
     const onScroll = () => {
       const marker = window.innerHeight * 0.35;
-      let current = RAIL_SECTIONS[0].id;
+      let current: string = RAIL_SECTIONS[0].id;
 
       for (const { id } of RAIL_SECTIONS) {
         const el = document.getElementById(id);
@@ -677,22 +736,17 @@ function SectionRail() {
       aria-label="Sections on this page"
       className={`sec-rail${visible ? " is-visible" : ""}`}
     >
-      {RAIL_SECTIONS.map(({ id, label }) => (
+      {RAIL_SECTIONS.map(({ id, label, icon }) => (
         <a
           key={id}
           aria-current={active === id ? "true" : undefined}
           className={`sec-rail-link${active === id ? " is-active" : ""}`}
           href={`#${id}`}
           onClick={(e) => {
-            const el = document.getElementById(id);
-
-            if (!el) return;
-            e.preventDefault();
-            el.scrollIntoView({ behavior: "smooth", block: "start" });
-            history.replaceState(null, "", `#${id}`);
-            trackCustomEvent("projects_rail_click", { location: id });
+            if (jumpTo(id, "rail")) e.preventDefault();
           }}
         >
+          <LineIcon name={icon} size={13} />
           {label}
         </a>
       ))}
@@ -723,13 +777,29 @@ export default function ProjectsPage() {
           and experiments. Most things live on GitHub; some are self-hosted on
           my own infrastructure.
         </p>
+        <nav aria-label="Jump to section" className="jump-row">
+          {RAIL_SECTIONS.map(({ id, short, icon }) => (
+            <a
+              key={id}
+              className="jump-chip"
+              href={`#${id}`}
+              onClick={(e) => {
+                if (jumpTo(id, "chips")) e.preventDefault();
+              }}
+            >
+              <LineIcon name={icon} size={14} />
+              {short}
+            </a>
+          ))}
+        </nav>
       </div>
 
       <FeaturedDissertation />
 
       <Section
-        id="web"
         eyebrow="02 · Web"
+        icon="globe"
+        id="web"
         projects={webProjects}
         sub="Full-stack web apps, APIs, and sites."
         titleOutline="Web"
@@ -737,8 +807,10 @@ export default function ProjectsPage() {
       />
 
       <Section
-        id="games"
+        playable
         eyebrow="03 · Games"
+        icon="gamepad"
+        id="games"
         projects={browserGames}
         sub="Browser games — playable on mobile & desktop."
         titleOutline="Mobile &"

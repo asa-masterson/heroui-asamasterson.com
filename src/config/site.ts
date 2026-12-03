@@ -5,16 +5,16 @@ export const siteConfig = {
   description:
     "University student & aspiring software developer based in Oxford, UK.",
   navItems: [
-    { label: "Home", href: "/" },
-    { label: "About", href: "/about/" },
-    { label: "Projects", href: "/projects/#web" },
-    { label: "Games", href: "/projects/#games" },
+    { label: "Home", icon: "home" as const, href: "/" },
+    { label: "About", icon: "user" as const, href: "/about/" },
+    { label: "Projects", icon: "folder" as const, href: "/projects/#web" },
+    { label: "Games", icon: "gamepad" as const, href: "/projects/#games" },
   ],
   navMenuItems: [
-    { label: "Home", href: "/" },
-    { label: "About", href: "/about/" },
-    { label: "Projects", href: "/projects/#web" },
-    { label: "Games", href: "/projects/#games" },
+    { label: "Home", icon: "home" as const, href: "/" },
+    { label: "About", icon: "user" as const, href: "/about/" },
+    { label: "Projects", icon: "folder" as const, href: "/projects/#web" },
+    { label: "Games", icon: "gamepad" as const, href: "/projects/#games" },
   ],
   links: {
     email: "mailto:contact@asamasterson.com",

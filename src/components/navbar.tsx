@@ -28,7 +28,7 @@ import PigSvg from "../images/nathan-pig.svg";
 import { siteConfig } from "@/config/site";
 import { trackCustomEvent } from "@/lib/analytics";
 import { ThemeSwitch } from "@/components/theme-switch";
-import { GithubIcon } from "@/components/icons";
+import { GithubIcon, LineIcon } from "@/components/icons";
 
 
 const navbarStyles = `
@@ -50,6 +50,9 @@ const navbarStyles = `
     height: 2px; border-radius: 2px; background: #ff54ff;
   }
   .nav-menu-link-active { color: #ff54ff !important; font-weight: 600; }
+  .nav-ico { display: inline-flex; align-items: center; gap: 0.4rem; }
+  .nav-ico svg { opacity: 0.7; transition: opacity 0.15s, color 0.15s; flex-shrink: 0; }
+  .nav-ico:hover svg, .nav-link-active svg, .nav-menu-link-active svg { opacity: 1; color: #ff54ff; }
 `;
 
 
@@ -230,7 +233,7 @@ export const Navbar = () => {
                   aria-current={isActive(item.href) ? "page" : undefined}
                   className={clsx(
                     linkStyles({ color: "foreground" }),
-                    "text-sm",
+                    "text-sm nav-ico",
                     isActive(item.href) && "nav-link-active",
                   )}
                   color="foreground"
@@ -243,6 +246,7 @@ export const Navbar = () => {
                     }
                   }}
                 >
+                  <LineIcon name={item.icon} size={15} />
                   {item.label}
                 </Link>
               </NavbarItem>
@@ -351,7 +355,10 @@ export const Navbar = () => {
               <NavbarMenuItem key={`${item.label}-${index}`}>
                 <Link
                   aria-current={isActive(item.href) ? "page" : undefined}
-                  className={clsx(isActive(item.href) && "nav-menu-link-active")}
+                  className={clsx(
+                    "nav-ico",
+                    isActive(item.href) && "nav-menu-link-active",
+                  )}
                   color="foreground"
                   href={item.href}
                   size="lg"
@@ -363,6 +370,7 @@ export const Navbar = () => {
                     }
                   }}
                 >
+                  <LineIcon name={item.icon} size={18} />
                   {item.label}
                 </Link>
               </NavbarMenuItem>
