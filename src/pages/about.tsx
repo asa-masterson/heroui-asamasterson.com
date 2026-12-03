@@ -1,4 +1,5 @@
 import ToruLogoUrl from "../images/toru_digital_logo.jpg";
+import GraduationPhotoUrl from "../images/asa-graduation.webp";
 
 import SEOHead from "@/seo/SEOHead";
 import { pageMeta } from "@/seo/meta";
@@ -370,12 +371,15 @@ export default function AboutPage() {
           {/* Right: photo — sits below text on mobile (order: 1) */}
           <div className="about-hero-img-wrap">
             <img
-              alt="Asa Masterson outside City of Oxford College"
+              alt="Asa Masterson in graduation cap and gown at the University of Northampton"
               className="about-hero-img"
-              src="https://minio-s3.bigfluffy.monster/pigsare-pink/assets/asa-flannel-college.webp"
+              height={1200}
+              src={GraduationPhotoUrl}
+              style={{ objectPosition: "center 22%" }}
+              width={900}
             />
             <p className="about-hero-img-caption">
-              City of Oxford College · 2023
+              University of Northampton · Graduation 2026
             </p>
           </div>
         </div>
