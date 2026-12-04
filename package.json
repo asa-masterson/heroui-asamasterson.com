@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc && vite-react-ssg build && node scripts/copy-404.mjs",
+    "build": "tsc && vite-react-ssg build && node scripts/copy-404.mjs && node scripts/fix-sitemap.mjs",
     "build:spa": "tsc && vite build",
     "lint": "eslint ./src/**/*.{ts,tsx} --fix",
     "preview": "vite preview",

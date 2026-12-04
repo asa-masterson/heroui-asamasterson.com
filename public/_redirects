@@ -1,0 +1,12 @@
+# Old URLs from earlier versions of the site (Google still has them as 404s)
+/games/2048          /projects/2048/          301
+/games/2048/         /projects/2048/          301
+/games/pong          /projects/pong/          301
+/games/pong/         /projects/pong/          301
+/games/pacman        /projects/pacman/        301
+/games/pacman/       /projects/pacman/        301
+/block-dash          /projects/block-dash/    301
+/block-dash/         /projects/block-dash/    301
+/games               /projects/#games         301
+/games/              /projects/#games         301
+/games/*             /projects/#games         301
