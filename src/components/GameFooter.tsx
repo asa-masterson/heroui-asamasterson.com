@@ -3,7 +3,7 @@ import { useLocation } from "react-router-dom";
 import { GAMES, findGame } from "@/data/games";
 
 const css = `
-  .gi-wrap { width:100%; max-width:860px; margin:2.5rem auto 0; padding:0 1.25rem 1.5rem; color:#e8e8e8; }
+  .gi-wrap { width:100%; max-width:860px; margin:2.5rem auto 0; padding:0 1.25rem 1.5rem; color:#e8e8e8; text-align:left; }
   .gi-eyebrow { font-family:'DM Mono',monospace; font-size:.62rem; letter-spacing:.16em; text-transform:uppercase; color:#ff54ff; margin-bottom:.4rem; }
   .gi-title { font-family:'DM Serif Display',serif; font-size:1.6rem; line-height:1.15; margin-bottom:.6rem; }
   .gi-about { font-size:.9rem; line-height:1.7; color:rgba(232,232,232,.78); max-width:680px; margin-bottom:1.5rem; }
@@ -11,7 +11,7 @@ const css = `
   @media (max-width:720px){ .gi-grid { grid-template-columns:1fr; } }
   .gi-card { border:1px solid rgba(255,84,255,.15); border-radius:14px; background:rgba(255,255,255,.02); padding:1rem 1.1rem; }
   .gi-h { font-family:'DM Mono',monospace; font-size:.6rem; letter-spacing:.16em; text-transform:uppercase; color:rgba(232,232,232,.55); margin-bottom:.6rem; }
-  .gi-ol { margin:0; padding-left:1.1rem; display:grid; gap:.45rem; font-size:.84rem; line-height:1.55; }
+  .gi-ol { margin:0; padding-left:1.25rem; list-style:decimal; display:grid; gap:.45rem; font-size:.84rem; line-height:1.55; }
   .gi-ol li::marker { color:#ff54ff; font-family:'DM Mono',monospace; font-size:.75rem; }
   .gi-ctrl { display:flex; justify-content:space-between; gap:.75rem; padding:.4rem 0; font-size:.82rem; }
   .gi-ctrl + .gi-ctrl { border-top:1px dashed rgba(255,84,255,.15); }
