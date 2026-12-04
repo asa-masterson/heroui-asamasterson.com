@@ -313,8 +313,8 @@ export default function DefaultLayout({
           </div>
 
           <p className="ft-tagline">
-            Making cool things for the web — full-stack developer &amp; BSc
-            Business Computing student based in Oxford, UK.
+            Making cool things for the web — full-stack developer &amp; First
+            Class Business Computing graduate based in Oxford, UK.
           </p>
 
           <div className="ft-socials">

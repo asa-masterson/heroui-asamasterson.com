@@ -1,6 +1,6 @@
 # Asa Masterson
 
-> Personal site and portfolio of Asa Masterson, a BSc Business Computing student at the University of Northampton and developer from Oxford, UK, with a particular interest in self-hosted infrastructure, Python, and building useful things. The site hosts his projects and a set of free browser games with global leaderboards.
+> Personal site and portfolio of Asa Masterson, a First Class BSc Business Computing graduate (University of Northampton, 2026) and developer from Oxford, UK, with a particular interest in self-hosted infrastructure, Python, and building useful things. The site hosts his projects and a set of free browser games with global leaderboards.
 
 Asa grew up in Oxford and started with Python and Linux in secondary school, building the first version of asamasterson.com on a Raspberry Pi. He completed a T-Level in Digital Production, Design and Development at City of Oxford College (Merit), including an industry placement as a Customer Support Engineer at Oxfordshire County Council (Apr 2022 - Jun 2023). He runs his own server stack on bigfluffy.monster (Coolify, MinIO S3, databases) and is a regular at the NN1 Dev Club community in Northampton.
 

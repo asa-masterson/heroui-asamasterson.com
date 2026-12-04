@@ -51,11 +51,11 @@ export const pageMeta: Record<string, PageMeta> = {
   home: {
     title: "Asa Masterson — Software Developer",
     description:
-      "Asa Masterson is a BSc Business Computing student at the University of Northampton and a full-stack software developer based in Oxford, UK. Experienced in Python, React, Docker, and self-hosted infrastructure.",
+      "Asa Masterson is a First Class BSc Business Computing graduate from the University of Northampton and a full-stack software developer based in Oxford, UK. Experienced in Python, React, Docker, and self-hosted infrastructure.",
     canonical: `${BASE_URL}/`,
     ogTitle: "Asa Masterson — Software Developer",
     ogDescription:
-      "BSc Business Computing student and full-stack developer. Python, React, Docker, self-hosted infrastructure.",
+      "First Class BSc Business Computing graduate and full-stack developer. Python, React, Docker, self-hosted infrastructure.",
     ogImage: HOME_IMAGE,
     ogType: "website",
     cfType: "portfolio",
@@ -69,8 +69,8 @@ export const pageMeta: Record<string, PageMeta> = {
           name: "Asa Masterson",
           alternateName: "Asa Joshie Masterson",
           url: BASE_URL,
-          description: "Software developer and BSc Business Computing student at the University of Northampton. Studied Digital Production, Design and Development (T-Level, Merit) at City of Oxford College / Activate Learning. Former Customer Support Engineer at Oxfordshire County Council.",
-          jobTitle: "Student Software Developer",
+          description: "Software developer and First Class BSc (Hons) Business Computing graduate of the University of Northampton (2026). Studied Digital Production, Design and Development (T-Level, Merit) at City of Oxford College / Activate Learning. Former Customer Support Engineer at Oxfordshire County Council.",
+          jobTitle: "Software Developer",
           gender: "Male",
           address: { "@type": "PostalAddress", addressLocality: "Oxford", addressRegion: "England", addressCountry: "GB" },
           image: { "@type": "ImageObject", url: "https://minio-s3.bigfluffy.monster/pigsare-pink/assets/my-notion-face-transparent.png", contentUrl: "https://minio-s3.bigfluffy.monster/pigsare-pink/assets/my-notion-face-transparent.png" },
@@ -97,7 +97,7 @@ export const pageMeta: Record<string, PageMeta> = {
           "@type": "WebSite",
           name: "Asa Masterson",
           url: BASE_URL,
-          description: "Personal portfolio and homepage of Asa Masterson, software developer and BSc Business Computing student.",
+          description: "Personal portfolio and homepage of Asa Masterson, software developer and BSc Business Computing graduate.",
           author: { "@type": "Person", name: "Asa Masterson", url: BASE_URL },
         },
         {
@@ -120,7 +120,7 @@ export const pageMeta: Record<string, PageMeta> = {
     canonical: `${BASE_URL}/about/`,
     ogTitle: "About Asa Masterson — Background & Skills",
     ogDescription:
-      "Education, work experience, and technical skills of Asa Masterson — full-stack developer and BSc Business Computing student.",
+      "Education, work experience, and technical skills of Asa Masterson — full-stack developer and BSc Business Computing graduate.",
     ogImage: ABOUT_IMAGE,
     ogType: "profile",
     cfType: "about",
@@ -132,7 +132,7 @@ export const pageMeta: Record<string, PageMeta> = {
       name: "About Asa Masterson",
       url: `${BASE_URL}/about/`,
       description:
-        "Background, education, work history, and technical skills of Asa Masterson — full-stack developer and BSc Business Computing student.",
+        "Background, education, work history, and technical skills of Asa Masterson — full-stack developer and BSc Business Computing graduate.",
       mainEntity: {
         ...AUTHOR,
         jobTitle: "Software Developer",
@@ -147,7 +147,7 @@ export const pageMeta: Record<string, PageMeta> = {
     canonical: `${BASE_URL}/projects/`,
     ogTitle: "Projects & Games — Asa Masterson",
     ogDescription:
-      "Web apps, browser games, tools, and experiments by Asa Masterson — full-stack developer and BSc Business Computing student.",
+      "Web apps, browser games, tools, and experiments by Asa Masterson — full-stack developer and BSc Business Computing graduate.",
     ogImage: OG_PROJECTS,
     ogType: "website",
     cfType: "projects",

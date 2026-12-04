@@ -3,7 +3,7 @@ export type SiteConfig = typeof siteConfig;
 export const siteConfig = {
   name: "Asa Masterson",
   description:
-    "University student & aspiring software developer based in Oxford, UK.",
+    "Business Computing graduate & software developer based in Oxford, UK.",
   navItems: [
     { label: "Home", icon: "home" as const, href: "/" },
     { label: "About", icon: "user" as const, href: "/about/" },

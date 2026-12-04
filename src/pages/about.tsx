@@ -351,8 +351,8 @@ export default function AboutPage() {
             </h1>
 
             <p className="about-body">
-              I'm a <strong>BSc Business Computing student</strong> at the
-              University of Northampton and a developer with a particular
+              I'm a <strong>First Class BSc Business Computing graduate</strong>{" "}
+              from the University of Northampton and a developer with a particular
               interest in <strong>self-hosted infrastructure</strong>, writing
               Python, and building things that are actually useful.
             </p>
@@ -368,7 +368,7 @@ export default function AboutPage() {
               Customer Support Engineer.
             </p>
             <p className="about-body">
-              Outside of university I run my own server stack on{" "}
+              Alongside my degree I built — and still run — my own server stack on{" "}
               <strong>bigfluffy.monster</strong> — Coolify, MinIO S3, databases
               — and I'm active in the <strong>NN1 Dev community</strong> in
               Northampton.
