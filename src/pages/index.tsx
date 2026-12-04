@@ -9,6 +9,7 @@ import { GithubIcon, LineIcon } from "@/components/icons";
 import { trackCustomEvent, useTrackPageReadBottom } from "@/lib/analytics";
 import DefaultLayout from "@/layouts/default";
 import StackSection from "@/components/StackSection";
+import EducationList from "@/components/EducationList";
 import SEOHead from "@/seo/SEOHead";
 import { pageMeta } from "@/seo/meta";
 
@@ -956,34 +957,7 @@ export default function IndexPage() {
           </h2>
           <p className="section-sub">The academic side of things.</p>
         </div>
-        <div className="edu-list">
-          {[
-            {
-              institution: "University of Northampton",
-              detail: "BSc Business Computing · Current",
-              period: "2023 – Present",
-            },
-            {
-              institution: "City of Oxford College (Activate Learning)",
-              detail:
-                "Merit · T-Level in Digital Production, Design and Development",
-              period: "2021 – 2023",
-            },
-            {
-              institution: "Gosford Hill School",
-              detail: "8 · GCSE Computer Science   ·   6 · GCSE Mathematics",
-              period: "2016 – 2021",
-            },
-          ].map(({ institution, detail, period }) => (
-            <div key={institution} className="edu-item">
-              <div>
-                <p className="edu-institution">{institution}</p>
-                <p className="edu-detail">{detail}</p>
-              </div>
-              <span className="edu-period">{period}</span>
-            </div>
-          ))}
-        </div>
+        <EducationList />
       </div>
 
       <div className="section-divider" style={{ marginBottom: "3rem" }} />
